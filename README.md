@@ -9,3 +9,5 @@ Plain HTML and CSS, served by GitHub Pages from the root of `main`.
 - `/privacy/` the game's privacy policy (linked from Steam)
 
 When the Steam page goes public, fill in the spots marked `STEAM LINK` in `index.html`, and add social links at `SOCIALS`.
+
+This repository only serves the website. It does not accept outside pull requests or issues; to get in touch, email hello@croakagain.com.
