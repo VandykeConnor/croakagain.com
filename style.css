@@ -318,7 +318,7 @@ footer a:hover { color: var(--gold); }
   .top .brand span { display: none; }
 
   /* Taller Throne Art, No Side Fade */
-  .hero .art { aspect-ratio: 4 / 3; object-position: 47% 100%; -webkit-mask-image: none; mask-image: none; }
+  .hero .art { aspect-ratio: 4 / 3; object-position: 45% 100%; -webkit-mask-image: none; mask-image: none; }
 
   /* Less Space Between Sections */
   section { padding: 48px 0; }
