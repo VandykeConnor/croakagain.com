@@ -1,4 +1,10 @@
 <!doctype html>
+<!--===================================================================================================
+    ---HOME PAGE---
+=====================================================================================================
+    The croakagain.com home page: the logo and throne art, what the game is, its features and biomes, and
+    the wishlist ask. Styles are in /style.css.
+===================================================================================================-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -22,9 +28,9 @@
   <meta property="og:image:alt" content="A green frog with a sword faces Grand Marshal Smoulder, a red dragon slouched on a stone throne.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 
   <script type="application/ld+json">
@@ -46,6 +52,11 @@
   </script>
 </head>
 <body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
@@ -56,30 +67,54 @@
       </nav>
     </div>
   </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 
   <main>
+    <!--===================================================================================================
+        #region -Hero-
+    =====================================================================================================
+        The logo, tagline and buttons, with the throne art below them.
+    ===================================================================================================-->
     <div class="hero">
       <div class="wrap intro">
         <h1><img src="/img/logo-1280.png" alt="Croak Again: Smoulder's Trial" width="1280" height="220"></h1>
         <p class="tag">One frog. One very bored dragon. A 2D boss-battling roguelite with tight blade combat and a branching road to the throne.</p>
         <div class="btns">
-          <!-- STEAM LINK: when the store page is public, set href to the store URL, remove aria-disabled and the "Soon" badge. -->
+          <!-- Steam Link: when the store page is public, set href to the store URL and remove aria-disabled and the "Soon" badge. -->
           <a class="btn btn-main" href="#wishlist" aria-disabled="true">Wishlist on Steam <span class="soon">Soon</span></a>
           <a class="btn btn-alt" href="#about">What is it?</a>
         </div>
       </div>
       <img class="art" src="/img/hero-1920.png" srcset="/img/hero-960.png 960w, /img/hero-1920.png 1920w" sizes="100vw" alt="A green frog with a sword faces Grand Marshal Smoulder, a red dragon slouched on his stone throne." width="1920" height="620">
     </div>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
 
+    <!--===================================================================================================
+        #region -About-
+    =====================================================================================================
+        Smoulder's notice and what the player does in the Trial.
+    ===================================================================================================-->
     <section id="about">
       <div class="wrap">
         <div class="quote">
           <p><strong>HEAR YE, HEAR YE.</strong> Grand Marshal Smoulder has hosted the Trial for longer than anyone can remember, and he would like you to know he is bored. Beat his champions and he'll grant you one wish. Fall, and his claw will personally return you to camp. Again.</p>
         </div>
-        <p class="lede" style="margin-top:28px">You are a scrappy little frog entering the Trial. Pick your route across a branching map of boss fights, monster rooms, shops and strange events, fight with tight, Hollow Knight-style blade combat, and stack upgrades until you fall. Then spend what you brought home and try again.</p>
+        <p class="lede after-quote">You are a scrappy little frog entering the Trial. Pick your route across a branching map of boss fights, monster rooms, shops and strange events, fight with tight, Hollow Knight-style blade combat, and stack upgrades until you fall. Then spend what you brought home and try again.</p>
       </div>
     </section>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
 
+    <!--===================================================================================================
+        #region -Features-
+    =====================================================================================================
+        The four feature cards, the same as the Steam page.
+    ===================================================================================================-->
     <section class="alt">
       <div class="wrap">
         <h2>What's in the Trial</h2>
@@ -103,26 +138,42 @@
         </div>
       </div>
     </section>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
 
+    <!--===================================================================================================
+        #region -Biomes-
+    =====================================================================================================
+        The six biomes, each tile edged in its biome colour.
+    ===================================================================================================-->
     <section>
       <div class="wrap">
         <h2>Six biomes and counting</h2>
-        <p class="muted" style="margin-top:-0.4em">Each run crosses three of them, and each has its own bosses.</p>
+        <p class="muted under-heading">Each run crosses three of them, and each has its own bosses.</p>
         <ul class="biomes">
-          <li style="--c:#8b93af"><b>Hollow Reaches</b><span>Where every Trial begins.</span></li>
-          <li style="--c:#8fd3ff"><b>Gale Spires</b><span>Ride the wind between the towers.</span></li>
+          <li style="--c:#92a1b9"><b>Hollow Reaches</b><span>Where every Trial begins.</span></li>
+          <li style="--c:#94fdff"><b>Gale Spires</b><span>Ride the wind between the towers.</span></li>
           <li style="--c:#5ac54f"><b>Canopy Tangle</b><span>Bounce blossoms and snapping vines.</span></li>
           <li style="--c:#0098dc"><b>Sunken Aqueduct</b><span>Wade the flooded halls.</span></li>
           <li style="--c:#ed7614"><b>Ember Forge</b><span>Conveyors, chutes and crushers.</span></li>
-          <li style="--c:#cddff6"><b>Frostbite Hollows</b><span>Ice underfoot, icicles overhead.</span></li>
+          <li style="--c:#c7cfdd"><b>Frostbite Hollows</b><span>Ice underfoot, icicles overhead.</span></li>
         </ul>
       </div>
     </section>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
 
+    <!--===================================================================================================
+        #region -Wishlist-
+    =====================================================================================================
+        The wishlist ask and the contact button.
+    ===================================================================================================-->
     <section id="wishlist" class="alt cta">
       <div class="wrap">
         <h2>Wishlist Croak Again</h2>
-        <!-- STEAM LINK: swap this paragraph for "Wishlisting tells Steam to show the game to more players, and tells you the moment it's out." once the page is public. -->
+        <!-- Steam Link: once the page is public, change this paragraph to "Wishlisting tells Steam to show the game to more players, and tells you the moment it's out." and update this second button too. -->
         <p>The Steam page is on its way. Wishlisting is the best way to help a solo-made game, and the button above will go live the day the page does.</p>
         <div class="btns">
           <a class="btn btn-main" href="#wishlist" aria-disabled="true">Wishlist on Steam <span class="soon">Soon</span></a>
@@ -130,8 +181,16 @@
         </div>
       </div>
     </section>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
   </main>
 
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
@@ -139,9 +198,12 @@
         <a href="/press/">Press kit</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
-        <!-- SOCIALS: add Bluesky, TikTok and YouTube links here as each account goes live. -->
+        <!-- Social Links: add Bluesky, TikTok and YouTube here as each account goes live. -->
       </nav>
     </div>
   </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 </body>
 </html>

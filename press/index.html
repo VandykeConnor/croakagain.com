@@ -1,4 +1,10 @@
 <!doctype html>
+<!--===================================================================================================
+    ---PRESS KIT PAGE---
+=====================================================================================================
+    The press kit: the fact sheet, the short and long descriptions, the features, the art downloads and
+    the studio blurb. The art zip sits beside this file.
+===================================================================================================-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -22,13 +28,18 @@
   <meta property="og:image:alt" content="A green frog with a sword faces Grand Marshal Smoulder, a red dragon slouched on a stone throne.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 
   </head>
 <body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
@@ -39,9 +50,17 @@
       </nav>
     </div>
   </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 
   <main class="page">
     <div class="wrap">
+      <!--===================================================================================================
+          #region -Press Kit-
+      =====================================================================================================
+          The fact sheet, descriptions, features, art downloads and studio blurb.
+      ===================================================================================================-->
       <div class="doc">
         <h1>Press Kit</h1>
         <p class="lede">Everything you need to write about or stream Croak Again: Smoulder's Trial. Questions, keys and interviews: <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>.</p>
@@ -79,21 +98,29 @@
         <p class="muted">Free to use in coverage, videos and streams. Please don't alter the logo.</p>
       </div>
       <div class="assets">
-        <figure><img src="/img/logo-640.png" alt="Croak Again: Smoulder's Trial logo" width="640" height="110" style="background:#0e071b;padding:12px"><figcaption>Logo, transparent PNG. <a href="/img/logo-1280.png" download>1280 px</a></figcaption></figure>
+        <figure><img src="/img/logo-640.png" alt="Croak Again: Smoulder's Trial logo" width="640" height="110" class="on-dark"><figcaption>Logo, transparent PNG. <a href="/img/logo-1280.png" download>1280 px</a></figcaption></figure>
         <figure><img src="/img/og.png" alt="Key art: the frog faces Smoulder on his throne" width="1200" height="630"><figcaption>Key art. <a href="/press/croak-again-press-kit.zip" download>Full size in the zip</a></figcaption></figure>
         <figure><img src="/img/hero-960.png" alt="Wide art: the frog and Smoulder in the throne hall" width="960" height="310"><figcaption>Wide art. <a href="/img/hero-1920.png" download>1920 px</a> (3840 px in the zip)</figcaption></figure>
       </div>
       <div class="doc">
         <h2>Screenshots and trailer</h2>
         <p class="muted">Coming with the Steam page.</p>
-        <!-- SCREENSHOTS: add the Steam screenshots here as figures once they exist. -->
+        <!-- Screenshots: add the Steam screenshots here as figures once they exist. -->
 
         <h2>About Major Games</h2>
         <p>Major Games is the solo studio of Connor VanDyke, who designs, codes and tests Croak Again himself. His earlier game is BiT Evolution.</p>
       </div>
+      <!--===================================================================================================
+          #endregion
+      ===================================================================================================-->
     </div>
   </main>
 
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
@@ -101,9 +128,12 @@
         <a href="/press/">Press kit</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
-        <!-- SOCIALS: add Bluesky, TikTok and YouTube links here as each account goes live. -->
+        <!-- Social Links: add Bluesky, TikTok and YouTube here as each account goes live. -->
       </nav>
     </div>
   </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 </body>
 </html>

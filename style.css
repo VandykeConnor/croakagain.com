@@ -1,24 +1,84 @@
-/* Croak Again site. Colours come from the game's Endesga 64 palette. */
-:root {
-  --bg: #0e071b;
-  --bg-2: #1a1932;
-  --panel: #2a2f4e;
-  --line: #424c6e;
-  --text: #f0e6d2;
-  --muted: #b3b9d1;
-  --gold: #ffc825;
-  --orange: #ed7614;
-  --red: #b4202a;
-  --green: #5ac54f;
-  --radius: 6px;
-  --max: 1080px;
-  color-scheme: dark;
+/*===================================================================================================
+    ---STYLE CONSTANTS AND RULES---
+=====================================================================================================
+    Every style for croakagain.com: the home page, the press kit, the privacy policy and the 404 page
+    all share this one sheet. Every colour is from the game's palette, Endesga 64
+    (Tools/CroakAgain.gpl in the game repo), and both fonts are served from /fonts so the site
+    contacts no outside service.
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Fonts-
+=====================================================================================================
+    The two self-hosted fonts. Each is a variable font, so one file covers every weight used.
+    If a file fails to load, the font stacks below fall back to the system fonts.
+===================================================================================================*/
+
+/* Body Text Font */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700; /* Covers the regular, semibold and bold weights. */
+  font-display: swap; /* Shows the fallback font until this one loads. */
+  src: url("/fonts/inter-latin.woff2") format("woff2");
 }
 
+/* Heading Font */
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700; /* Covers the medium and semibold weights. */
+  font-display: swap; /* Shows the fallback font until this one loads. */
+  src: url("/fonts/pixelify-sans-latin.woff2") format("woff2");
+}
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Constants-
+=====================================================================================================
+    The colours and sizes every rule below reads, so a change here changes the whole site.
+===================================================================================================*/
+
+:root {
+  /* Palette Colours */
+  --bg: #0e071b; /* The page background, the game's outline colour. */
+  --bg-2: #1a1932; /* The background of every other section and of quotes. */
+  --panel: #2a2f4e; /* The fill of cards, biome tiles and asset frames. */
+  --line: #424c6e; /* Borders and table rules. */
+  --text: #f9e6cf; /* The main text colour. */
+  --muted: #c7cfdd; /* Secondary text, captions and footer links. */
+  --gold: #ffc825; /* Headings, links and the main button. */
+  --orange: #ed7614; /* The Ember Forge accent. */
+  --red: #c42430; /* The bar beside Smoulder's quote. */
+  --green: #5ac54f; /* The default biome accent. */
+
+  /* Layout Sizes */
+  --radius: 6px; /* The corner rounding on every box and button. */
+  --max: 1080px; /* The widest the content column grows. */
+
+  color-scheme: dark; /* Tells the browser to draw its own controls dark. */
+}
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Base-
+=====================================================================================================
+    The defaults for the whole page: box sizing, body text, images, links and headings.
+===================================================================================================*/
+
+/* Size Every Box By Its Border */
 * { box-sizing: border-box; }
 
+/* Scroll Smoothly To In-Page Links */
 html { scroll-behavior: smooth; }
 
+/* Body Text */
 body {
   margin: 0;
   background: var(--bg);
@@ -27,11 +87,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep Pixel Art Sharp When Scaled */
 img { max-width: 100%; height: auto; image-rendering: pixelated; }
 
+/* Links */
 a { color: var(--gold); }
 a:hover { color: #fff; }
 
+/* Headings In The Pixel Font */
 h1, h2, h3, .pixel {
   font-family: "Pixelify Sans", "Inter", system-ui, sans-serif;
   font-weight: 600;
@@ -39,12 +102,24 @@ h1, h2, h3, .pixel {
   letter-spacing: 0.01em;
 }
 
+/* Heading Sizes */
 h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 0.6em; color: var(--gold); }
 h3 { font-size: 1.25rem; margin: 0 0 0.35em; color: var(--text); }
 
+/* Content Column With A 16px Gutter */
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 
-/* Top Bar */
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Top Bar-
+=====================================================================================================
+    The sticky bar at the top of every page with the frog icon and the page links.
+===================================================================================================*/
+
+/* Bar */
 .top {
   position: sticky; top: 0; z-index: 10;
   background: rgba(14, 7, 27, 0.92);
@@ -52,40 +127,95 @@ h3 { font-size: 1.25rem; margin: 0 0 0.35em; color: var(--text); }
   border-bottom: 1px solid var(--bg-2);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+
+/* Icon And Name */
 .top .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: "Pixelify Sans", sans-serif; font-size: 1.1rem; }
 .top .brand img { width: 28px; height: 28px; }
+
+/* Page Links */
 .top nav { display: flex; gap: 18px; font-size: 0.95rem; }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current="page"] { color: var(--gold); }
 
-/* Hero */
-.hero { background: radial-gradient(ellipse at 50% 0%, #2a2f4e 0%, var(--bg) 70%); }
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Hero-
+=====================================================================================================
+    The home page's opening: the logo, tagline and buttons, with the throne art below them.
+===================================================================================================*/
+
+/* Glow Behind The Logo */
+.hero { background: radial-gradient(ellipse at 50% 0%, var(--panel) 0%, var(--bg) 70%); }
+
+/* Logo, Tagline And Buttons */
 .hero .intro { text-align: center; padding-top: 40px; padding-bottom: 28px; }
 .hero h1 { margin: 0; }
-.hero h1 img { width: min(560px, 92%); filter: drop-shadow(0 4px 0 #0e071b); }
+.hero h1 img { width: min(560px, 92%); filter: drop-shadow(0 4px 0 var(--bg)); }
 .hero .tag { font-size: clamp(1.05rem, 2.6vw, 1.3rem); margin: 14px auto 22px; max-width: 34em; }
-.hero .art { display: block; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 1920 / 620; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
 
+/* Throne Art, Faded Out At Both Sides */
+.hero .art {
+  display: block; width: 100%; max-width: 1920px; margin: 0 auto;
+  aspect-ratio: 1920 / 620; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Buttons-
+=====================================================================================================
+    The chunky pixel-style buttons, and the "Soon" badge on the Steam button until the page is public.
+===================================================================================================*/
+
+/* Button Row */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* Every Button */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 20px; border-radius: var(--radius);
   font-weight: 700; text-decoration: none; font-size: 1rem;
-  border: 2px solid #0e071b; box-shadow: 0 4px 0 #0e071b;
+  border: 2px solid var(--bg); box-shadow: 0 4px 0 var(--bg);
 }
-.btn-main { background: var(--gold); color: #0e071b; }
-.btn-main:hover { background: #fff; color: #0e071b; }
+
+/* Main Button */
+.btn-main { background: var(--gold); color: var(--bg); }
+.btn-main:hover { background: #fff; color: var(--bg); }
+
+/* Second Button */
 .btn-alt { background: var(--panel); color: var(--text); }
 .btn-alt:hover { background: var(--line); color: #fff; }
-.btn[aria-disabled="true"] { opacity: 0.85; cursor: default; }
-.soon { font-size: 0.8rem; font-weight: 600; background: #0e071b; color: var(--gold); padding: 2px 7px; border-radius: 4px; }
 
-/* Sections */
+/* Button That Isn't Live Yet */
+.btn[aria-disabled="true"] { opacity: 0.85; cursor: default; }
+.soon { font-size: 0.8rem; font-weight: 600; background: var(--bg); color: var(--gold); padding: 2px 7px; border-radius: 4px; }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Sections-
+=====================================================================================================
+    The home page's sections: the quote, the feature cards, the biome tiles and the wishlist ask.
+===================================================================================================*/
+
+/* Section Spacing */
 section { padding: 64px 0; }
 section.alt { background: var(--bg-2); }
+
+/* Body Paragraphs */
 .lede { font-size: 1.15rem; color: var(--text); max-width: 46em; }
 .muted { color: var(--muted); }
 
+/* Smoulder's Quote */
 .quote {
   border-left: 4px solid var(--red);
   background: var(--bg-2);
@@ -94,46 +224,106 @@ section.alt { background: var(--bg-2); }
 }
 .quote strong { color: var(--gold); font-family: "Pixelify Sans", sans-serif; letter-spacing: 0.04em; }
 
+/* Feature Cards */
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .card p { margin: 0; color: var(--muted); }
 
+/* Biome Tiles, Each With Its Own Accent Colour (--c) */
 .biomes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); padding: 0; list-style: none; margin: 0; }
 .biomes li { background: var(--panel); border-left: 4px solid var(--c, var(--green)); padding: 14px 16px; border-radius: var(--radius); }
 .biomes li b { display: block; font-family: "Pixelify Sans", sans-serif; font-size: 1.1rem; }
 .biomes li span { color: var(--muted); font-size: 0.95rem; }
 
-.showcase { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: center; }
-@media (min-width: 820px) { .showcase { grid-template-columns: 1.2fr 1fr; } }
-.showcase img { border-radius: var(--radius); border: 2px solid #0e071b; box-shadow: 0 6px 0 #0e071b; }
+/* Gap Between The Quote And The Text Below It */
+.after-quote { margin-top: 28px; }
 
+/* Line Tucked Under A Heading */
+.under-heading { margin-top: -0.4em; }
+
+/* Wishlist Ask */
 .cta { text-align: center; }
 .cta p { max-width: 36em; margin: 0 auto 22px; }
 
-/* Plain Pages */
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Plain Pages-
+=====================================================================================================
+    The text pages (press kit, privacy policy, 404): the heading, the fact sheet table and the art grid.
+===================================================================================================*/
+
+/* Page Text */
 .page { padding: 48px 0 64px; }
 .page h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--gold); margin: 0 0 0.3em; }
 .page h2 { font-size: 1.4rem; margin-top: 1.8em; }
 .page .doc { max-width: 46em; }
+
+/* Fact Sheet */
 .facts { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
 .facts th, .facts td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .facts th { width: 34%; color: var(--muted); font-weight: 600; }
+
+/* Press Art Grid */
 .assets { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .assets figure { margin: 0; background: var(--panel); border-radius: var(--radius); padding: 10px; }
 .assets figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
 .assets figcaption a { font-weight: 600; }
 
-/* Footer */
+/* Logo Shown On The Dark Background */
+.on-dark { background: var(--bg); padding: 12px; }
+
+/* Centred 404 Message */
+.not-found { text-align: center; padding: 40px 0; }
+.not-found .lede { margin: 0 auto 24px; }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Footer-
+=====================================================================================================
+    The footer on every page: the copyright line, and links to the press kit, privacy and email.
+===================================================================================================*/
+
+/* Footer Bar */
 footer { border-top: 1px solid var(--bg-2); padding: 28px 0 40px; color: var(--muted); font-size: 0.92rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+
+/* Footer Links */
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 footer a { color: var(--muted); }
 footer a:hover { color: var(--gold); }
 
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Phones-
+=====================================================================================================
+    Changes for screens 560px wide or less: smaller text, a tighter top bar, and taller throne art
+    cropped around the frog and Smoulder.
+===================================================================================================*/
+
 @media (max-width: 560px) {
+  /* Smaller Body Text */
   body { font-size: 16px; }
+
+  /* Tighter Top Bar, Icon Only */
   .top nav { gap: 12px; font-size: 0.9rem; }
   .top .brand span { display: none; }
+
+  /* Taller Throne Art, No Side Fade */
   .hero .art { aspect-ratio: 4 / 3; object-position: 38% 100%; -webkit-mask-image: none; mask-image: none; }
+
+  /* Less Space Between Sections */
   section { padding: 48px 0; }
 }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/

@@ -1,4 +1,9 @@
 <!doctype html>
+<!--===================================================================================================
+    ---NOT FOUND PAGE---
+=====================================================================================================
+    The page GitHub Pages shows for any address that does not exist.
+===================================================================================================-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -23,13 +28,18 @@
   <meta property="og:image:alt" content="A green frog with a sword faces Grand Marshal Smoulder, a red dragon slouched on a stone throne.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 
   </head>
 <body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
@@ -40,17 +50,33 @@
       </nav>
     </div>
   </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 
   <main class="page">
     <div class="wrap">
-      <div class="doc" style="text-align:center;padding:40px 0">
+      <!--===================================================================================================
+          #region -Not Found-
+      =====================================================================================================
+          The message and the way back home.
+      ===================================================================================================-->
+      <div class="doc not-found">
         <h1>Back to camp.</h1>
-        <p class="lede" style="margin:0 auto 24px">This page doesn't exist. Smoulder's claw has returned you somewhere safe.</p>
+        <p class="lede">This page doesn't exist. Smoulder's claw has returned you somewhere safe.</p>
         <a class="btn btn-main" href="/">Try again</a>
       </div>
+      <!--===================================================================================================
+          #endregion
+      ===================================================================================================-->
     </div>
   </main>
 
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
@@ -58,9 +84,12 @@
         <a href="/press/">Press kit</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
-        <!-- SOCIALS: add Bluesky, TikTok and YouTube links here as each account goes live. -->
+        <!-- Social Links: add Bluesky, TikTok and YouTube here as each account goes live. -->
       </nav>
     </div>
   </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
 </body>
 </html>
