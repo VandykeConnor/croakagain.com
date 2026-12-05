@@ -1,0 +1,11 @@
+# croakagain.com
+
+The official website for **Croak Again: Smoulder's Trial**, a 2D boss-battling roguelite by Major Games.
+
+Plain HTML and CSS, served by GitHub Pages from the root of `main`.
+
+- `/` home page
+- `/press/` press kit (fact sheet, descriptions, art zip)
+- `/privacy/` the game's privacy policy (linked from Steam)
+
+When the Steam page goes public, fill in the spots marked `STEAM LINK` in `index.html`, and add social links at `SOCIALS`.
