@@ -32,7 +32,9 @@
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add("js");</script>
   <script src="/js/hero.js" defer></script>
+  <script src="/js/parade.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -64,6 +66,7 @@
       <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
       <nav aria-label="Main">
         <a href="#about">About</a>
+        <a href="#champions">Bosses</a>
         <a href="/press/">Press</a>
         <a href="#wishlist">Wishlist</a>
       </nav>
@@ -138,6 +141,82 @@
             <p>Smoulder has a line for every way you can fall, from spikes to pufferfish. He has been throwing frogs for a very long time.</p>
           </div>
         </div>
+      </div>
+    </section>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+
+    <!--===================================================================================================
+        #region -Champions-
+    =====================================================================================================
+        Smoulder's champions: the bosses' own idle animations from the game, each on a lit stage in its
+        biome's colour with Smoulder's introduction. The later biomes' bosses stay silhouettes.
+    ===================================================================================================-->
+    <section class="arena" id="champions">
+      <div class="wrap">
+        <h2>Smoulder's champions</h2>
+        <p class="muted under-heading">Every biome has two bosses, and Smoulder introduces each one personally.</p>
+        <ul class="bosses">
+          <li class="boss" style="--c:#92a1b9;--w:312px;--h:232px;--n:8;--t:0.666667s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/moth.png)" role="img" aria-label="Duskmoth, a boss of the Hollow Reaches"></div></div>
+            <b>Duskmoth</b><span class="where">Hollow Reaches</span>
+            <q>In this corner: the Duskmoth! Mostly wings. Some moth.</q>
+          </li>
+          <li class="boss" style="--c:#92a1b9;--w:192px;--h:231px;--n:1;--t:0s">
+            <div class="stage"><div class="sprite still" style="background-image:url(/img/bosses/warden.png)" role="img" aria-label="The Rusted Warden, a boss of the Hollow Reaches"></div></div>
+            <b>The Rusted Warden</b><span class="where">Hollow Reaches</span>
+            <q>The Rusted Warden! Once a squire, now my longest-serving champion. He'd like to go home. Not today.</q>
+          </li>
+          <li class="boss" style="--c:#94fdff;--w:208px;--h:230px;--n:6;--t:1.5s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/bellringer.png)" role="img" aria-label="The Bellringer, a boss of the Gale Spires"></div></div>
+            <b>The Bellringer</b><span class="where">Gale Spires</span>
+            <q>In this corner, the Bellringer! In that corner, his nap. Place your bets.</q>
+          </li>
+          <li class="boss" style="--c:#94fdff;--w:174px;--h:205px;--n:6;--t:1.5s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/weathercock.png)" role="img" aria-label="The Weathercock, a boss of the Gale Spires"></div></div>
+            <b>The Weathercock</b><span class="where">Gale Spires</span>
+            <q>The Weathercock! Mind the gusts. He doesn't.</q>
+          </li>
+          <li class="boss" style="--c:#5ac54f;--w:202px;--h:228px;--n:2;--t:1s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/fandango.png)" role="img" aria-label="The Great Fandango, a boss of the Canopy Tangle"></div></div>
+            <b>The Great Fandango</b><span class="where">Canopy Tangle</span>
+            <q>The Great Fandango! He thinks this is a circus, and he thinks you're the warm-up act.</q>
+          </li>
+          <li class="boss" style="--c:#5ac54f;--w:220px;--h:220px;--n:2;--t:1s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/maw.png)" role="img" aria-label="Mother Maw, a boss of the Canopy Tangle"></div></div>
+            <b>Mother Maw</b><span class="where">Canopy Tangle</span>
+            <q>Mother Maw. Nine hundred years a carnivore, and she's never caught anything bigger than a gnat.</q>
+          </li>
+        </ul>
+        <h3 class="secrets-head">Deeper in the Trial</h3>
+        <p class="muted">Six more champions wait in the later biomes. Smoulder says he's saving the good ones.</p>
+        <ul class="bosses secrets">
+          <li class="boss secret" style="--c:#0098dc;--w:147px;--h:63px;--n:6;--t:1.5s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/otter.png)" role="img" aria-label="A boss of the Sunken Aqueduct, still a secret"></div></div>
+            <b>???</b><span class="where">Sunken Aqueduct</span>
+          </li>
+          <li class="boss secret" style="--c:#0098dc;--w:141px;--h:93px;--n:6;--t:1.5s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/leviathan.png)" role="img" aria-label="A boss of the Sunken Aqueduct, still a secret"></div></div>
+            <b>???</b><span class="where">Sunken Aqueduct</span>
+          </li>
+          <li class="boss secret" style="--c:#ed7614;--w:113.25px;--h:87.75px;--n:4;--t:0.666667s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/bellows.png)" role="img" aria-label="A boss of the Ember Forge, still a secret"></div></div>
+            <b>???</b><span class="where">Ember Forge</span>
+          </li>
+          <li class="boss secret" style="--c:#ed7614;--w:110px;--h:108px;--n:4;--t:0.666667s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/clinker.png)" role="img" aria-label="A boss of the Ember Forge, still a secret"></div></div>
+            <b>???</b><span class="where">Ember Forge</span>
+          </li>
+          <li class="boss secret" style="--c:#c7cfdd;--w:56px;--h:89px;--n:6;--t:6s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/crystalize.png)" role="img" aria-label="A boss of the Frostbite Hollows, still a secret"></div></div>
+            <b>???</b><span class="where">Frostbite Hollows</span>
+          </li>
+          <li class="boss secret" style="--c:#c7cfdd;--w:90px;--h:96px;--n:15;--t:2.5s">
+            <div class="stage"><div class="sprite" style="background-image:url(/img/bosses/grumbold.png)" role="img" aria-label="A boss of the Frostbite Hollows, still a secret"></div></div>
+            <b>???</b><span class="where">Frostbite Hollows</span>
+          </li>
+        </ul>
       </div>
     </section>
     <!--===================================================================================================

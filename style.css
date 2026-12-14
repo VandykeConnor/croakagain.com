@@ -306,6 +306,88 @@ footer a:hover { color: var(--gold); }
 ===================================================================================================*/
 
 /*===================================================================================================
+    #region -Champions-
+=====================================================================================================
+    The boss parade: a dark arena of stages, each lit in its biome's colour, with the boss's idle
+    animation stepped frame by frame from a sprite strip (--n frames over --t seconds, drawn
+    --w by --h). Stages rise into view as the visitor scrolls (js/parade.js adds .seen), and
+    Smoulder's line types itself out like the game's dialogue.
+===================================================================================================*/
+
+/* The Arena's Backdrop */
+.arena { background: radial-gradient(ellipse at 50% 0%, #1a1932 0%, var(--bg) 75%); }
+
+/* The Grid Of Stages */
+.bosses { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+
+/* One Boss's Card */
+.boss {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  padding: 0 0 18px; background: var(--bg-2); border: 2px solid var(--panel); border-radius: var(--radius);
+  overflow: hidden; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.boss:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 8px 0 var(--bg), 0 0 32px -8px var(--c); }
+.boss b { font-family: "Pixelify Sans", system-ui, sans-serif; font-size: 1.35rem; color: var(--gold); padding: 0 18px; }
+.boss .where { color: var(--c); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 18px; }
+.boss q { display: block; color: var(--muted); padding: 6px 18px 0; min-height: 4.2em; quotes: "\201C" "\201D"; }
+
+/* The Lit Stage, With A Floor And A Pool Of Biome Light */
+.stage {
+  position: relative; height: 270px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 100%, color-mix(in srgb, var(--c) 30%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  border-bottom: 4px solid color-mix(in srgb, var(--c) 45%, var(--bg));
+}
+.stage::after {
+  content: ""; position: absolute; left: 50%; bottom: 14px; width: calc(var(--w) * 0.7); height: 12px;
+  transform: translateX(-50%); background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+/* The Boss, Stepped Frame By Frame */
+.sprite {
+  position: relative; z-index: 1; width: var(--w); height: var(--h);
+  background-repeat: no-repeat; background-size: calc(var(--w) * var(--n)) var(--h);
+  image-rendering: crisp-edges; image-rendering: pixelated;
+  animation: boss-frames var(--t) steps(var(--n)) infinite;
+}
+.sprite.still { animation: boss-breathe 2.4s steps(2) infinite; }
+@keyframes boss-frames { to { background-position-x: calc(var(--w) * var(--n) * -1); } }
+@keyframes boss-breathe { 50% { transform: translateY(2px); } }
+
+/* Secret Bosses: Silhouettes With A Rim Of Biome Light */
+.boss.secret .sprite { filter: drop-shadow(0 0 1px var(--c)) drop-shadow(0 0 10px color-mix(in srgb, var(--c) 60%, transparent)); }
+.boss.secret b { color: var(--muted); }
+
+/* The Secret Row: Smaller Stages, Six Across */
+.secrets-head { margin: 40px 0 4px; }
+.bosses.secrets { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+.secrets .stage { height: 150px; padding-bottom: 16px; }
+.secrets .boss { padding-bottom: 12px; }
+.secrets .boss b { font-size: 1.1rem; padding: 0 12px; }
+.secrets .boss .where { font-size: 0.75rem; padding: 0 12px; }
+
+/* Rising Into View, One After Another */
+.js .boss { opacity: 0; transform: translateY(24px); }
+.js .boss.seen { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2), border-color 0.25s, box-shadow 0.25s; }
+.js .boss.seen:hover { transform: translateY(-4px); }
+.boss.seen .stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; background: var(--c); pointer-events: none;
+  animation: boss-flash 0.45s steps(3) forwards;
+}
+@keyframes boss-flash { from { opacity: 0.55; } to { opacity: 0; } }
+
+/* Less Motion When Asked */
+@media (prefers-reduced-motion: reduce) {
+  .sprite, .sprite.still, .boss.seen .stage::before { animation: none; }
+  .js .boss { opacity: 1; transform: none; }
+}
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
     #region -Phones-
 =====================================================================================================
     Changes for screens 560px wide or less: smaller text, a tighter top bar, and taller throne art
