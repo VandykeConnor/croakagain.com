@@ -164,6 +164,9 @@ h3 { font-size: 1.25rem; margin: 0 0 0.35em; color: var(--text); }
   mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 
+/* The Living Hero's Canvas, Scaled Up With Hard Pixel Edges */
+.hero .art-live { aspect-ratio: 761 / 232; image-rendering: crisp-edges; image-rendering: pixelated; }
+
 /*===================================================================================================
     #endregion
 ===================================================================================================*/
