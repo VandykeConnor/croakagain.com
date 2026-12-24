@@ -2,15 +2,15 @@
 <!--===================================================================================================
     ---BLOG POST PAGE---
 =====================================================================================================
-    The dev blog post "When does a jump become a guess?", with a playable demo from /blog/js.
+    The dev blog post "Meet the frog, the dragon and the developer", with a playable demo from /blog/js.
 ===================================================================================================-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When does a jump become a guess? | Croak Again</title>
-  <meta name="description" content="Drag the gap wider and find the point where a fair jump turns into a coin flip.">
-  <link rel="canonical" href="https://croakagain.com/blog/when-does-a-jump-become-a-guess/">
+  <title>Meet the frog, the dragon and the developer | Croak Again</title>
+  <meta name="description" content="What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.">
+  <link rel="canonical" href="https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/">
   <meta name="theme-color" content="#0e071b">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.png" type="image/png">
@@ -18,13 +18,13 @@
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Croak Again">
-  <meta property="og:title" content="When does a jump become a guess?">
-  <meta property="og:description" content="Drag the gap wider and find the point where a fair jump turns into a coin flip.">
-  <meta property="og:url" content="https://croakagain.com/blog/when-does-a-jump-become-a-guess/">
-  <meta property="og:image" content="https://croakagain.com/blog/img/og-jump-gap.png">
+  <meta property="og:title" content="Meet the frog, the dragon and the developer">
+  <meta property="og:description" content="What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.">
+  <meta property="og:url" content="https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-first-trial.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The frog leaps a five tile gap over spikes, with a dotted line showing his path.">
+  <meta property="og:image:alt" content="A small frog with a sword runs at a mushroom-capped Crawler.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fonts And Styles, All Served From This Site -->
@@ -38,11 +38,11 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "When does a jump become a guess?",
-    "description": "Drag the gap wider and find the point where a fair jump turns into a coin flip.",
+    "headline": "Meet the frog, the dragon and the developer",
+    "description": "What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.",
     "datePublished": "2026-12-24",
-    "image": "https://croakagain.com/blog/img/og-jump-gap.png",
-    "url": "https://croakagain.com/blog/when-does-a-jump-become-a-guess/",
+    "image": "https://croakagain.com/blog/img/og-first-trial.png",
+    "url": "https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/",
     "author": { "@type": "Person", "name": "Connor VanDyke" },
     "publisher": { "@type": "Organization", "name": "Major Games" }
   }
@@ -76,41 +76,41 @@
         The text of the post, with its playable demo in the middle.
     ===================================================================================================-->
       <article class="wrap post">
-        <h1>When does a jump become a guess?</h1>
+        <h1>Meet the frog, the dragon and the developer</h1>
         <p class="meta"><time datetime="2026-12-24">December 24, 2026</time> by Connor VanDyke</p>
-        <p>Every platformer character has a longest possible jump. The mistake is building to it.</p>
-        <p>The frog below uses the real walk, jump and gravity from Croak Again. Make the gap wider and watch when a jump stops being a jump and starts being a guess.</p>
+        <p>Hello, I am Connor. I am making a game about a small frog who dies a lot, and this is where I will write about how it gets made.</p>
+        <p>The quickest way to explain it is to let you play a little. Press Play and get the frog to the door.</p>
         <div class="stage">
-          <div class="demo">
-            <div>
-              <canvas id="lab" aria-label="The frog jumping a gap of the chosen width"></canvas>
-              <div class="row"><button id="labgo" hidden>Jump</button></div>
-            </div>
-            <div>
-              <p class="verdict" id="labv" role="status"></p>
-              <label class="f" for="gap">Gap <output id="gapv"></output><input type="range" id="gap" min="64" max="768" step="32" value="320"></label>
-              <label class="f" for="rise">Landing <output id="risev"></output><input type="range" id="rise" min="-128" max="192" step="64" value="0"></label>
-              <label class="f" for="mode">Moves<select id="mode"><option value="walk">New frog, no unlocks</option><option value="walkdash">With Dash</option><option value="run">With running</option><option value="rundash">Running and Dash</option></select></label>
-            </div>
-          </div>
+          <canvas id="trial" aria-label="A short playable level with a Crawler, spikes, a pit, a Flyer and a door at the end"></canvas>
+          <div class="row" id="trialbar"></div>
+          <div class="quip"><i id="quipface" role="img" aria-label="Smoulder, a red dragon"></i><p role="status"><b>Grand Marshal Smoulder</b><span id="quipline"></span></p></div>
+          <div class="row"><small>Frogs lost: <b id="falls">0</b></small></div>
         </div>
-        <h2>The width to avoid</h2>
-        <p>A new frog clears about five tiles on flat ground. That makes a five-tile gap possible and also makes it a bad idea, because it only works from the last few pixels of the ledge. A six-tile gap is worse. It looks makeable, and it is not.</p>
-        <p>The Shovel Knight team ran into the same thing. Specter Knight clears five tiles, so his levels ask for three or four and <a href="https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-5-of-5">avoid five and six</a>. The player should be able to look at a gap and know the answer.</p>
+        <p>The dragon is Grand Marshal Smoulder. What he says when you fall is what he says in the game, and he has a line for every way it can happen.</p>
 
-        <h2>Measuring a whole game</h2>
-        <p>One rule is easy to follow in one room. The hard part is knowing if you followed it everywhere, and nobody wants to measure 76 gaps by hand. I had AI read the room files and do it for me. Here is every gap over a hazard in the fight rooms, by width in tiles.</p>
-        <div class="gaps" id="gaps"></div>
-        <p>69 of the 76 are four tiles or less. The four widest are far too wide to jump, and each one has something to carry you across, such as a sail cart or a hanging log. The last three sit in the doubtful zone, and finding those is the reason to measure.</p>
-        <p>The count does not say what to do about those three. It only tells me where to go and look, and then it is my call.</p>
+        <h2>What the game is</h2>
+        <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite. You are a scrappy little frog entering an ancient contest run by a very bored dragon. You pick your route across a branching map of fights, bosses, shops and strange events, and you stack upgrades until you fall. Then his claw drops you back at camp, you spend what you brought home, and you try again.</p>
+        <p>The name is the joke. You croak, and then you croak again.</p>
 
-        <h2>A rule you can borrow</h2>
+        <h2>Who I am</h2>
+        <p>By day I am an audio and video systems engineer. Games are what I make with the rest of my time, and I have been at it for a while. I studied game design at the University of Wisconsin-Stout, where our team's game, Flash Frozen, won the first E3 College Game Competition, and later at Full Sail. In 2015 I released a platformer called BiT Evolution on Steam.</p>
+        <p>Croak Again is a solo project. There is no team and no publisher. I use AI to help me build it, and I plan to be open about where and how.</p>
+
+        <h2>What I am trying to do</h2>
         <ul>
-          <li>Work out your longest jump from the real numbers, never by eye.</li>
-          <li>Keep required gaps at about three quarters of it.</li>
-          <li>If a gap needs an unlock, make it so wide that nobody tries it early.</li>
-          <li>Have a tool measure all of them, and go look at the odd ones yourself.</li>
+          <li><b>Make it fun first.</b> I want you to be smiling while you play, whether you just beat something hard or a dragon just made fun of you.</li>
+          <li><b>Make every hit fair.</b> Every attack gives a warning, so when you get hit you know what you did wrong.</li>
+          <li><b>Make every death worth something.</b> You always bring something back to camp, so the next run starts a little further along.</li>
+          <li><b>Use AI without handing over the game.</b> I want it checking my work and building tools for me. The decisions stay with a person, and if the game does well enough, I want to hire artists to work on it.</li>
         </ul>
+
+        <h2>What to expect here</h2>
+        <ul>
+          <li>Level design you can play. Most posts will have something like the demo above, so you can feel a mistake and the fix for it.</li>
+          <li>The tools I have AI build to check the game, including the times the tools were wrong.</li>
+          <li>The frog's world, from its bosses to its biomes, and whatever Smoulder has to say about it.</li>
+        </ul>
+        <p>If there is something you would like to read about, write to me at <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>. You can also follow the blog with its <a href="/blog/feed.xml">RSS feed</a>.</p>
         <div class="ask">
           <h2>About the game</h2>
           <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite about a scrappy frog, a very bored dragon and a branching road to his throne. The Steam page is on its way. Until then, Bluesky is the best place to follow along.</p>
@@ -120,7 +120,7 @@
             <a class="btn btn-alt" href="https://bsky.app/profile/croakagain.com">Follow on Bluesky</a>
           </div>
         </div>
-        <p class="more">Back to the first post: <a href="/blog/the-pillar-no-new-player-could-jump/">The pillar no new player could jump</a>, or see <a href="/blog/">every post</a>.</p>
+        <p class="more">Next: <a href="/blog/the-pillar-no-new-player-could-jump/">The pillar no new player could jump</a>, or see <a href="/blog/">every post</a>.</p>
       </article>
     <!--===================================================================================================
         #endregion
@@ -149,6 +149,6 @@
   ===================================================================================================-->
   <!-- The Playable Demo -->
   <script src="/blog/js/engine.js"></script>
-  <script src="/blog/js/jump-gap.js"></script>
+  <script src="/blog/js/first-trial.js"></script>
 </body>
 </html>

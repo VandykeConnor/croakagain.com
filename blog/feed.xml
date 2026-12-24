@@ -7,25 +7,18 @@
     <description>Playable posts about making Croak Again: level design, and how AI tools check the work.</description>
     <language>en</language>
     <item>
+      <title>Meet the frog, the dragon and the developer</title>
+      <link>https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/</link>
+      <guid>https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/</guid>
+      <pubDate>Thu, 24 Dec 2026 18:00:00 GMT</pubDate>
+      <description>What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.</description>
+    </item>
+    <item>
       <title>The pillar no new player could jump</title>
       <link>https://croakagain.com/blog/the-pillar-no-new-player-could-jump/</link>
       <guid>https://croakagain.com/blog/the-pillar-no-new-player-could-jump/</guid>
-      <pubDate>Thu, 24 Dec 2026 18:00:00 GMT</pubDate>
-      <description>How I use AI to check my level design, with a room checker you can run yourself.</description>
-    </item>
-    <item>
-      <title>The same room, built twice</title>
-      <link>https://croakagain.com/blog/the-same-room-built-twice/</link>
-      <guid>https://croakagain.com/blog/the-same-room-built-twice/</guid>
       <pubDate>Thu, 24 Dec 2026 17:00:00 GMT</pubDate>
-      <description>Play one platforming room with six common level design mistakes, then the same room with all six fixed.</description>
-    </item>
-    <item>
-      <title>When does a jump become a guess?</title>
-      <link>https://croakagain.com/blog/when-does-a-jump-become-a-guess/</link>
-      <guid>https://croakagain.com/blog/when-does-a-jump-become-a-guess/</guid>
-      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
-      <description>Drag the gap wider and find the point where a fair jump turns into a coin flip.</description>
+      <description>How I use AI to check my level design, with a room checker you can run yourself.</description>
     </item>
   </channel>
 </rss>

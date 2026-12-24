@@ -99,6 +99,12 @@
 .verdict.mid { background: #5d2c28; }
 .verdict.no { background: #891e2b; }
 
+/* Smoulder's Remarks */
+.quip { display: flex; gap: 16px; align-items: center; min-height: 116px; padding: 10px 18px 10px 10px; background: var(--bg-2); border: 2px solid var(--panel); border-radius: var(--radius); }
+.quip i { flex: none; width: 96px; height: 96px; background: #262b44 url("/blog/img/smoulder.png") no-repeat; image-rendering: pixelated; border-radius: 4px; }
+.post .quip p { margin: 0; }
+.quip b { display: block; color: var(--gold); }
+
 /* Numbered Notes Under The Room */
 .post #hpins { list-style: none; max-width: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 14px; }
 .post #hpins li { margin: 0; }
