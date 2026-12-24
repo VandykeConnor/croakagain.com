@@ -1,0 +1,143 @@
+<!doctype html>
+<!--===================================================================================================
+    ---BLOG POST PAGE---
+=====================================================================================================
+    The dev blog post "The same room, built twice", with a playable demo from /blog/js.
+===================================================================================================-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The same room, built twice | Croak Again</title>
+  <meta name="description" content="Play one platforming room with six common level design mistakes, then the same room with all six fixed.">
+  <link rel="canonical" href="https://croakagain.com/blog/the-same-room-built-twice/">
+  <meta name="theme-color" content="#0e071b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Croak Again">
+  <meta property="og:title" content="The same room, built twice">
+  <meta property="og:description" content="Play one platforming room with six common level design mistakes, then the same room with all six fixed.">
+  <meta property="og:url" content="https://croakagain.com/blog/the-same-room-built-twice/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-same-room.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The frog runs toward a gap hidden behind a bush, with numbered pins marking the room's mistakes.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="alternate" type="application/rss+xml" title="Croak Again dev blog" href="/blog/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The same room, built twice",
+    "description": "Play one platforming room with six common level design mistakes, then the same room with all six fixed.",
+    "datePublished": "2026-12-24",
+    "image": "https://croakagain.com/blog/img/og-same-room.png",
+    "url": "https://croakagain.com/blog/the-same-room-built-twice/",
+    "author": { "@type": "Person", "name": "Connor VanDyke" },
+    "publisher": { "@type": "Organization", "name": "Major Games" }
+  }
+  </script>
+</head>
+<body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/press/">Press</a>
+        <a href="/#wishlist">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+
+  <main class="page">
+    <!--===================================================================================================
+        #region -Post-
+    =====================================================================================================
+        The text of the post, with its playable demo in the middle.
+    ===================================================================================================-->
+      <article class="wrap post">
+        <h1>The same room, built twice</h1>
+        <p class="meta"><time datetime="2026-12-24">December 24, 2026</time> by Connor VanDyke</p>
+        <p>Most bad rooms are built from good parts. This one has a gap, some spikes, a drop and a few enemies, the same pieces you would find in any platformer, and it is still a miserable room to play.</p>
+        <p>Watch the frog run it, or press Play and try it yourself. Then switch to the fixed version, which uses almost the same pieces in almost the same order.</p>
+        <div class="stage">
+          <div class="row"><button id="hbad" aria-pressed="true">Room that breaks the rules</button><button id="hgood" aria-pressed="false">Same room, fixed</button><small>Frogs lost: <b id="hdeaths">0</b></small></div>
+          <canvas id="hero" aria-label="A playable side-on room with six numbered spots"></canvas>
+          <div class="row" id="herobar"></div>
+          <ul id="hpins"></ul>
+        </div>
+        <h2>What changed</h2>
+        <p>The fixes are small. The frog gets clear ground before the first enemy. The bush moves off the edge, so the jump starts where it looks like it starts. The gap shrinks by one tile. A safe block splits the row of spikes in half. Steps lead down to the last spikes, so you see them before you commit. The crowd at the exit loses half of its bodies.</p>
+        <p>Every one of those changes answers the same question: did the player have a fair chance to know what was coming? When the answer is yes, a hard room feels like a challenge. When it is no, even an easy room feels like a trick.</p>
+
+        <h2>A second pair of eyes</h2>
+        <p>These mistakes are hard to see in your own rooms, because you already know where everything is. I use AI as a second pair of eyes for that. I had it read what other platformer developers have written about level design, turn that into a list of rules, and hold the rooms in Croak Again up against the list.</p>
+        <p>What comes back is a set of notes, and I treat it like notes from a playtester. Some are right, some miss the point of the room, and nothing changes until I have looked at it and decided.</p>
+
+        <h2>Try it on your own room</h2>
+        <ul>
+          <li>Stand at the entrance and count what can hurt you in the first two seconds.</li>
+          <li>Stop at every edge and ask if you can see where you land.</li>
+          <li>Find the longest stretch with nowhere to rest, and put solid ground in the middle of it.</li>
+        </ul>
+        <div class="ask">
+          <h2>About the game</h2>
+          <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite about a scrappy frog, a very bored dragon and a branching road to his throne. The Steam page is on its way. Until then, Bluesky is the best place to follow along.</p>
+          <!-- Steam Link: when the store page is public, make the first button "Wishlist on Steam" with the store URL and change the text above. -->
+          <div class="btns">
+            <a class="btn btn-main" href="/">See the game</a>
+            <a class="btn btn-alt" href="https://bsky.app/profile/croakagain.com">Follow on Bluesky</a>
+          </div>
+        </div>
+        <p class="more">Next: <a href="/blog/when-does-a-jump-become-a-guess/">When does a jump become a guess?</a>, or see <a href="/blog/">every post</a>.</p>
+      </article>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+  </main>
+
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
+      <nav aria-label="Footer">
+        <a href="/press/">Press kit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
+        <a href="https://bsky.app/profile/croakagain.com" rel="me">Bluesky</a>
+        <!-- Social Links: add TikTok and YouTube here as each account goes live. -->
+      </nav>
+    </div>
+  </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+  <!-- The Playable Demo -->
+  <script src="/blog/js/engine.js"></script>
+  <script src="/blog/js/same-room.js"></script>
+</body>
+</html>

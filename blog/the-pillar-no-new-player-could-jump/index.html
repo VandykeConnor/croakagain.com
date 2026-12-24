@@ -1,0 +1,167 @@
+<!doctype html>
+<!--===================================================================================================
+    ---BLOG POST PAGE---
+=====================================================================================================
+    The dev blog post "The pillar no new player could jump", with a playable demo from /blog/js.
+===================================================================================================-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The pillar no new player could jump | Croak Again</title>
+  <meta name="description" content="How I use AI to check my level design, with a room checker you can run yourself.">
+  <link rel="canonical" href="https://croakagain.com/blog/the-pillar-no-new-player-could-jump/">
+  <meta name="theme-color" content="#0e071b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Croak Again">
+  <meta property="og:title" content="The pillar no new player could jump">
+  <meta property="og:description" content="How I use AI to check my level design, with a room checker you can run yourself.">
+  <meta property="og:url" content="https://croakagain.com/blog/the-pillar-no-new-player-could-jump/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-room-checker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A frog stands before a tall pillar. Gold dots show everywhere he can reach, and everything past the pillar is marked out of reach.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="alternate" type="application/rss+xml" title="Croak Again dev blog" href="/blog/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The pillar no new player could jump",
+    "description": "How I use AI to check my level design, with a room checker you can run yourself.",
+    "datePublished": "2026-12-24",
+    "image": "https://croakagain.com/blog/img/og-room-checker.png",
+    "url": "https://croakagain.com/blog/the-pillar-no-new-player-could-jump/",
+    "author": { "@type": "Person", "name": "Connor VanDyke" },
+    "publisher": { "@type": "Organization", "name": "Major Games" }
+  }
+  </script>
+</head>
+<body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/press/">Press</a>
+        <a href="/#wishlist">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+
+  <main class="page">
+    <!--===================================================================================================
+        #region -Post-
+    =====================================================================================================
+        The text of the post, with its playable demo in the middle.
+    ===================================================================================================-->
+      <article class="wrap post">
+        <h1>The pillar no new player could jump</h1>
+        <p class="meta"><time datetime="2026-12-24">December 24, 2026</time> by Connor VanDyke</p>
+        <p>Every fight room in Croak Again has to be fair to a brand new player. That player has one jump, no dash and no wall climbing, and every enemy, chest and exit still has to be within reach.</p>
+        <p>In October, one of the rooms broke that rule. The pillar in the middle of Flooded Gallery was too tall for a new frog to jump. Every exit was on the other side of it, along with a chest spot and five enemies. Anybody who walked in without an upgrade was stuck.</p>
+        <p>A checking tool found it, and AI wrote that tool for me. Here is a small version you can run. Try to jump the pillar yourself first, then run the check, then lower the pillar until the room passes.</p>
+        <div class="stage">
+          <div class="demo">
+            <div>
+              <canvas id="checker" aria-label="A playable room with a pillar in the middle, two Crawlers, a Flyer, a chest and an exit"></canvas>
+              <div class="row" id="checkerbar"></div>
+            </div>
+            <div>
+              <label class="f" for="pillar">Pillar height <output id="pillarv"></output><input type="range" id="pillar" min="1" max="5" step="1" value="4"></label>
+              <div class="row"><button class="go" id="runcheck">Run the check</button></div>
+              <p class="verdict" id="checkout" role="status"></p>
+            </div>
+          </div>
+        </div>
+        <h2>What the check does</h2>
+        <p>The real one is a script that reads the game's room files. It has a copy of the frog's walk, jump and gravity, so it can move a pretend frog around a room without opening the game.</p>
+        <ol>
+          <li>Start where the player starts.</li>
+          <li>Walk along every surface and jump from every few pixels, with short jumps, long jumps and everything between.</li>
+          <li>Write down every place the frog can get to.</li>
+          <li>For each enemy, chest and exit, ask if the frog can reach it from one of those places. List anything it cannot.</li>
+        </ol>
+        <p>The first time it went through the game it also found enemies clinging to ceilings too high to hit, in six different rooms. The Flooded Gallery pillar is now half as tall.</p>
+        <p>This is my favourite kind of job to give AI. Checking every ledge in every room is slow, it has to be done again after every change, and it is easy to get wrong when you are tired. It is also work I would never have had the time to do properly by myself.</p>
+
+        <h2>The checker needs checking too</h2>
+        <p>In November I doubled the size of everything in the game. The checker kept reading the rooms at the old size, so for about a week its answers were wrong and nothing told me.</p>
+        <p>That is the part to remember if you build tools with AI. A tool that says everything is fine is only useful if you know what it looked at. Break a room on purpose now and then, and make sure the tool complains.</p>
+
+        <h2>What stays with me</h2>
+        <p>The check can tell me a room is possible. It cannot tell me the room is fun, or that a jump feels tense in a good way, or that a fight has gone on too long. It does not know if the timing works either. A room that passes still has to be played by a person.</p>
+        <p>So the split I try to keep is simple. AI measures, counts and repeats. I decide what the rules are, what to do when one is broken, and when to break one on purpose. Every decision of consequence should be made by a person.</p>
+
+        <h2 id="ai-in-the-game">What about AI art?</h2>
+        <p>There is AI-generated content in the game today, including some of the art, the music and most of the sound effects. I am one developer without an art budget, and my goal is for the game to earn enough to hire artists to clean up or redo that work. I would like you to hear that from me.</p>
+
+        <h2>Try it on your own game</h2>
+        <ul>
+          <li>Write down the weakest player who could walk into each level, and what they can do.</li>
+          <li>Keep your movement numbers in one place, so a tool can read the same ones the game uses.</li>
+          <li>Have AI write a script that reads your level files and lists what that player cannot reach.</li>
+          <li>Break a level on purpose and make sure the script catches it.</li>
+          <li>Then go play it. The script only gets you to the starting line.</li>
+        </ul>
+        <div class="ask">
+          <h2>About the game</h2>
+          <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite about a scrappy frog, a very bored dragon and a branching road to his throne. The Steam page is on its way. Until then, Bluesky is the best place to follow along.</p>
+          <!-- Steam Link: when the store page is public, make the first button "Wishlist on Steam" with the store URL and change the text above. -->
+          <div class="btns">
+            <a class="btn btn-main" href="/">See the game</a>
+            <a class="btn btn-alt" href="https://bsky.app/profile/croakagain.com">Follow on Bluesky</a>
+          </div>
+        </div>
+        <p class="more">Next: <a href="/blog/the-same-room-built-twice/">The same room, built twice</a>, or see <a href="/blog/">every post</a>.</p>
+      </article>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+  </main>
+
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
+      <nav aria-label="Footer">
+        <a href="/press/">Press kit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
+        <a href="https://bsky.app/profile/croakagain.com" rel="me">Bluesky</a>
+        <!-- Social Links: add TikTok and YouTube here as each account goes live. -->
+      </nav>
+    </div>
+  </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+  <!-- The Playable Demo -->
+  <script src="/blog/js/engine.js"></script>
+  <script src="/blog/js/room-checker.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ The official website for **Croak Again: Smoulder's Trial**, a 2D boss-battling r
 Plain HTML and CSS, served by GitHub Pages from the root of `main`.
 
 - `/` home page
+- `/blog/` dev blog (one folder per post, playable demos in `blog/js`, feed in `blog/feed.xml`)
 - `/press/` press kit (fact sheet, descriptions, art zip)
 - `/privacy/` the game's privacy policy (linked from Steam)
 

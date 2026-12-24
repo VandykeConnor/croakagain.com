@@ -1,0 +1,154 @@
+<!doctype html>
+<!--===================================================================================================
+    ---BLOG POST PAGE---
+=====================================================================================================
+    The dev blog post "When does a jump become a guess?", with a playable demo from /blog/js.
+===================================================================================================-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does a jump become a guess? | Croak Again</title>
+  <meta name="description" content="Drag the gap wider and find the point where a fair jump turns into a coin flip.">
+  <link rel="canonical" href="https://croakagain.com/blog/when-does-a-jump-become-a-guess/">
+  <meta name="theme-color" content="#0e071b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Croak Again">
+  <meta property="og:title" content="When does a jump become a guess?">
+  <meta property="og:description" content="Drag the gap wider and find the point where a fair jump turns into a coin flip.">
+  <meta property="og:url" content="https://croakagain.com/blog/when-does-a-jump-become-a-guess/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-jump-gap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The frog leaps a five tile gap over spikes, with a dotted line showing his path.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="alternate" type="application/rss+xml" title="Croak Again dev blog" href="/blog/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When does a jump become a guess?",
+    "description": "Drag the gap wider and find the point where a fair jump turns into a coin flip.",
+    "datePublished": "2026-12-24",
+    "image": "https://croakagain.com/blog/img/og-jump-gap.png",
+    "url": "https://croakagain.com/blog/when-does-a-jump-become-a-guess/",
+    "author": { "@type": "Person", "name": "Connor VanDyke" },
+    "publisher": { "@type": "Organization", "name": "Major Games" }
+  }
+  </script>
+</head>
+<body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/press/">Press</a>
+        <a href="/#wishlist">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+
+  <main class="page">
+    <!--===================================================================================================
+        #region -Post-
+    =====================================================================================================
+        The text of the post, with its playable demo in the middle.
+    ===================================================================================================-->
+      <article class="wrap post">
+        <h1>When does a jump become a guess?</h1>
+        <p class="meta"><time datetime="2026-12-24">December 24, 2026</time> by Connor VanDyke</p>
+        <p>Every platformer character has a longest possible jump. The mistake is building to it.</p>
+        <p>The frog below uses the real walk, jump and gravity from Croak Again. Make the gap wider and watch when a jump stops being a jump and starts being a guess.</p>
+        <div class="stage">
+          <div class="demo">
+            <div>
+              <canvas id="lab" aria-label="The frog jumping a gap of the chosen width"></canvas>
+              <div class="row"><button id="labgo" hidden>Jump</button></div>
+            </div>
+            <div>
+              <p class="verdict" id="labv" role="status"></p>
+              <label class="f" for="gap">Gap <output id="gapv"></output><input type="range" id="gap" min="64" max="768" step="32" value="320"></label>
+              <label class="f" for="rise">Landing <output id="risev"></output><input type="range" id="rise" min="-128" max="192" step="64" value="0"></label>
+              <label class="f" for="mode">Moves<select id="mode"><option value="walk">New frog, no unlocks</option><option value="walkdash">With Dash</option><option value="run">With running</option><option value="rundash">Running and Dash</option></select></label>
+            </div>
+          </div>
+        </div>
+        <h2>The width to avoid</h2>
+        <p>A new frog clears about five tiles on flat ground. That makes a five-tile gap possible and also makes it a bad idea, because it only works from the last few pixels of the ledge. A six-tile gap is worse. It looks makeable, and it is not.</p>
+        <p>The Shovel Knight team ran into the same thing. Specter Knight clears five tiles, so his levels ask for three or four and <a href="https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-5-of-5">avoid five and six</a>. The player should be able to look at a gap and know the answer.</p>
+
+        <h2>Measuring a whole game</h2>
+        <p>One rule is easy to follow in one room. The hard part is knowing if you followed it everywhere, and nobody wants to measure 76 gaps by hand. I had AI read the room files and do it for me. Here is every gap over a hazard in the fight rooms, by width in tiles.</p>
+        <div class="gaps" id="gaps"></div>
+        <p>69 of the 76 are four tiles or less. The four widest are far too wide to jump, and each one has something to carry you across, such as a sail cart or a hanging log. The last three sit in the doubtful zone, and finding those is the reason to measure.</p>
+        <p>The count does not say what to do about those three. It only tells me where to go and look, and then it is my call.</p>
+
+        <h2>A rule you can borrow</h2>
+        <ul>
+          <li>Work out your longest jump from the real numbers, never by eye.</li>
+          <li>Keep required gaps at about three quarters of it.</li>
+          <li>If a gap needs an unlock, make it so wide that nobody tries it early.</li>
+          <li>Have a tool measure all of them, and go look at the odd ones yourself.</li>
+        </ul>
+        <div class="ask">
+          <h2>About the game</h2>
+          <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite about a scrappy frog, a very bored dragon and a branching road to his throne. The Steam page is on its way. Until then, Bluesky is the best place to follow along.</p>
+          <!-- Steam Link: when the store page is public, make the first button "Wishlist on Steam" with the store URL and change the text above. -->
+          <div class="btns">
+            <a class="btn btn-main" href="/">See the game</a>
+            <a class="btn btn-alt" href="https://bsky.app/profile/croakagain.com">Follow on Bluesky</a>
+          </div>
+        </div>
+        <p class="more">Back to the first post: <a href="/blog/the-pillar-no-new-player-could-jump/">The pillar no new player could jump</a>, or see <a href="/blog/">every post</a>.</p>
+      </article>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+  </main>
+
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
+      <nav aria-label="Footer">
+        <a href="/press/">Press kit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
+        <a href="https://bsky.app/profile/croakagain.com" rel="me">Bluesky</a>
+        <!-- Social Links: add TikTok and YouTube here as each account goes live. -->
+      </nav>
+    </div>
+  </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+  <!-- The Playable Demo -->
+  <script src="/blog/js/engine.js"></script>
+  <script src="/blog/js/jump-gap.js"></script>
+</body>
+</html>
