@@ -1,0 +1,154 @@
+<!doctype html>
+<!--===================================================================================================
+    ---BLOG POST PAGE---
+=====================================================================================================
+    The dev blog post "Meet the frog, the dragon and the developer", with a playable demo from /blog/js.
+===================================================================================================-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet the frog, the dragon and the developer | Croak Again</title>
+  <meta name="description" content="What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.">
+  <link rel="canonical" href="https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/">
+  <meta name="theme-color" content="#0e071b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Croak Again">
+  <meta property="og:title" content="Meet the frog, the dragon and the developer">
+  <meta property="og:description" content="What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.">
+  <meta property="og:url" content="https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-first-trial.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small frog with a sword runs at a mushroom-capped Crawler.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="alternate" type="application/rss+xml" title="Croak Again dev blog" href="/blog/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Meet the frog, the dragon and the developer",
+    "description": "What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.",
+    "datePublished": "2026-12-24",
+    "image": "https://croakagain.com/blog/img/og-first-trial.png",
+    "url": "https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/",
+    "author": { "@type": "Person", "name": "Connor VanDyke" },
+    "publisher": { "@type": "Organization", "name": "Major Games" }
+  }
+  </script>
+</head>
+<body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/press/">Press</a>
+        <a href="/#wishlist">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+
+  <main class="page">
+    <!--===================================================================================================
+        #region -Post-
+    =====================================================================================================
+        The text of the post, with its playable demo in the middle.
+    ===================================================================================================-->
+      <article class="wrap post">
+        <h1>Meet the frog, the dragon and the developer</h1>
+        <p class="meta"><time datetime="2026-12-24">December 24, 2026</time> by Connor VanDyke</p>
+        <p>Hello, I am Connor. I am making a game about a small frog who dies a lot, and this is where I will write about how it gets made.</p>
+        <p>The quickest way to explain it is to let you play a little. Press Play and get the frog to the door.</p>
+        <div class="stage">
+          <canvas id="trial" aria-label="A short playable level with a Crawler, spikes, a pit, a Flyer and a door at the end"></canvas>
+          <div class="row" id="trialbar"></div>
+          <div class="quip"><i id="quipface" role="img" aria-label="Smoulder, a red dragon"></i><p role="status"><b>Grand Marshal Smoulder</b><span id="quipline"></span></p></div>
+          <div class="row"><small>Frogs lost: <b id="falls">0</b></small></div>
+        </div>
+        <p>The dragon is Grand Marshal Smoulder. What he says when you fall is what he says in the game, and he has a line for every way it can happen.</p>
+
+        <h2>What the game is</h2>
+        <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite. You are a scrappy little frog entering an ancient contest run by a very bored dragon. You pick your route across a branching map of fights, bosses, shops and strange events, and you stack upgrades until you fall. Then his claw drops you back at camp, you spend what you brought home, and you try again.</p>
+        <p>The name is the joke. You croak, and then you croak again.</p>
+
+        <h2>Who I am</h2>
+        <p>By day I am an audio and video systems engineer. Games are what I make with the rest of my time, and I have been at it for a while. I studied game design at the University of Wisconsin-Stout, where our team's game, Flash Frozen, won the first E3 College Game Competition, and later at Full Sail. In 2015 I released a platformer called BiT Evolution on Steam.</p>
+        <p>Croak Again is a solo project. There is no team and no publisher. I use AI to help me build it, and I plan to be open about where and how.</p>
+
+        <h2>What I am trying to do</h2>
+        <ul>
+          <li><b>Make it fun first.</b> I want you to be smiling while you play, whether you just beat something hard or a dragon just made fun of you.</li>
+          <li><b>Make every hit fair.</b> Every attack gives a warning, so when you get hit you know what you did wrong.</li>
+          <li><b>Make every death worth something.</b> You always bring something back to camp, so the next run starts a little further along.</li>
+          <li><b>Use AI without handing over the game.</b> I want it checking my work and building tools for me. The decisions stay with a person, and if the game does well enough, I want to hire artists to work on it.</li>
+        </ul>
+
+        <h2>What to expect here</h2>
+        <ul>
+          <li>Level design you can play. Most posts will have something like the demo above, so you can feel a mistake and the fix for it.</li>
+          <li>The tools I have AI build to check the game, including the times the tools were wrong.</li>
+          <li>The frog's world, from its bosses to its biomes, and whatever Smoulder has to say about it.</li>
+        </ul>
+        <p>If there is something you would like to read about, write to me at <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>. You can also follow the blog with its <a href="/blog/feed.xml">RSS feed</a>.</p>
+        <div class="ask">
+          <h2>About the game</h2>
+          <p>Croak Again: Smoulder's Trial is a 2D boss-battling roguelite about a scrappy frog, a very bored dragon and a branching road to his throne. The Steam page is on its way. Until then, Bluesky is the best place to follow along.</p>
+          <!-- Steam Link: when the store page is public, make the first button "Wishlist on Steam" with the store URL and change the text above. -->
+          <div class="btns">
+            <a class="btn btn-main" href="/">See the game</a>
+            <a class="btn btn-alt" href="https://bsky.app/profile/croakagain.com">Follow on Bluesky</a>
+          </div>
+        </div>
+        <p class="more">Next: <a href="/blog/the-pillar-no-new-player-could-jump/">The pillar no new player could jump</a>, or see <a href="/blog/">every post</a>.</p>
+      </article>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+  </main>
+
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
+      <nav aria-label="Footer">
+        <a href="/press/">Press kit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
+        <a href="https://bsky.app/profile/croakagain.com" rel="me">Bluesky</a>
+        <!-- Social Links: add TikTok and YouTube here as each account goes live. -->
+      </nav>
+    </div>
+  </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+  <!-- The Playable Demo -->
+  <script src="/blog/js/engine.js"></script>
+  <script src="/blog/js/first-trial.js"></script>
+</body>
+</html>

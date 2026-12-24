@@ -1,0 +1,143 @@
+/*===================================================================================================
+    ---BLOG STYLES---
+=====================================================================================================
+    Styles only the dev blog uses: the post list, the post text and the playable demos. Colours, fonts
+    and the shared parts of the page come from /style.css, which loads first.
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Post List-
+=====================================================================================================
+    The blog's front page: one card per post, newest first.
+===================================================================================================*/
+
+/* Cards */
+.posts { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px; }
+.posts li { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 22px; align-items: center; background: var(--bg-2); border: 2px solid var(--panel); border-radius: var(--radius); padding: 16px; }
+.posts li:hover { border-color: var(--gold); }
+.posts img { display: block; width: 100%; border-radius: 4px; }
+.posts h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.posts p { margin: 0; }
+
+/* The Whole Card Is The Link */
+.posts h2 a { text-decoration: none; }
+.posts h2 a::after { content: ""; position: absolute; inset: 0; }
+
+/* Date And Tag */
+.meta { color: var(--muted); font-size: 0.95rem; }
+.posts .meta { margin-bottom: 6px; }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Post Text-
+=====================================================================================================
+    One post: a readable column of text, with the demo as wide as the page.
+===================================================================================================*/
+
+.post p, .post ul, .post ol { max-width: 42em; }
+.post li { margin-bottom: 0.4em; }
+.post h1 { max-width: 20em; margin-bottom: 0.25em; }
+.post .meta { margin: 0 0 1.6em; }
+
+/* The Ask At The End */
+.ask { margin-top: 48px; padding: 24px; background: var(--bg-2); border: 2px solid var(--panel); border-radius: var(--radius); }
+.ask h2 { margin: 0 0 0.4em; }
+.ask .btns { justify-content: flex-start; margin-top: 18px; }
+
+/* Links To Other Posts */
+.more { margin-top: 28px; }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Demos-
+=====================================================================================================
+    The playable demos: the canvas, its buttons and sliders, and the result box.
+===================================================================================================*/
+
+/* Demo Frame */
+.stage { margin: 28px 0 36px; }
+.stage canvas { display: block; width: 100%; height: auto; border: 3px solid var(--panel); background: #03193f; touch-action: manipulation; }
+.stage .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.stage .row small { color: var(--muted); font-size: 0.95rem; }
+
+/* Buttons And Menus */
+.stage button, .stage select { font: 700 1rem "Inter", system-ui, sans-serif; min-height: 44px; padding: 0 16px; border-radius: var(--radius); border: 2px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.stage button:hover { border-color: var(--gold); }
+.stage button[aria-pressed="true"] { background: var(--red); border-color: var(--gold); color: #fff; }
+.stage button.go { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.stage button.go:hover { background: #fff; }
+.stage :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Touch Controls */
+.pad { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.pad[hidden] { display: none; }
+.pad button { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* No Keyboard Hint On Touch Screens */
+@media (hover: none) {
+  .stage .row small:not(:has(b)) { display: none; }
+}
+
+/* Demo Beside Its Controls */
+.demo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+/* Sliders And Menus With Labels */
+.f { display: block; font-weight: 700; margin-bottom: 14px; }
+.f output { float: right; color: var(--gold); }
+.f input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--gold); }
+.f select { width: 100%; margin-top: 4px; }
+
+/* Result Box */
+.post .verdict { margin: 0 0 14px; max-width: none; padding: 12px 16px; background: var(--panel); border-radius: var(--radius); }
+.verdict.yes { background: #134c4c; }
+.verdict.mid { background: #5d2c28; }
+.verdict.no { background: #891e2b; }
+
+/* Smoulder's Remarks */
+.quip { display: flex; gap: 16px; align-items: center; min-height: 116px; padding: 10px 18px 10px 10px; background: var(--bg-2); border: 2px solid var(--panel); border-radius: var(--radius); }
+.quip i { flex: none; width: 96px; height: 96px; background: #262b44 url("/blog/img/smoulder.png") no-repeat; image-rendering: pixelated; border-radius: 4px; }
+.post .quip p { margin: 0; }
+.quip b { display: block; color: var(--gold); }
+
+/* Numbered Notes Under The Room */
+.post #hpins { list-style: none; max-width: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 14px; }
+.post #hpins li { margin: 0; }
+#hpins button { width: 100%; height: 100%; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; text-align: left; padding: 8px 12px; font-weight: 400; line-height: 1.35; background: var(--bg-2); }
+#hpins b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; }
+#hpins b.good { background: #1e6f50; }
+
+/* Bar Chart Of Gap Widths */
+.gaps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; height: 230px; max-width: 42em; margin: 20px 0; }
+.gaps .b { display: grid; grid-template-rows: minmax(0, 1fr) 46px; justify-items: center; padding-top: 28px; text-align: center; min-height: 0; }
+.gaps i { align-self: end; position: relative; width: 100%; max-width: 92px; min-height: 3px; background: var(--green); font-style: normal; }
+.gaps .m i { background: var(--red); }
+.gaps .h i { background: var(--gold); }
+.gaps span { position: absolute; left: 0; right: 0; top: -28px; font-weight: 700; }
+.gaps em { font-style: normal; font-size: 0.9rem; color: var(--muted); padding-top: 6px; line-height: 1.2; }
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/
+
+/*===================================================================================================
+    #region -Small Screens-
+=====================================================================================================
+    One column for the cards and demos on tablets and phones.
+===================================================================================================*/
+
+@media (max-width: 860px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .posts li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/*===================================================================================================
+    #endregion
+===================================================================================================*/

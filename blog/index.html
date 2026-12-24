@@ -1,0 +1,114 @@
+<!doctype html>
+<!--===================================================================================================
+    ---BLOG PAGE---
+=====================================================================================================
+    The dev blog's front page: what the blog is about and a card for every post, newest first.
+===================================================================================================-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev blog | Croak Again</title>
+  <meta name="description" content="Playable posts about making Croak Again: level design you can try, and how AI tools check the work.">
+  <link rel="canonical" href="https://croakagain.com/blog/">
+  <meta name="theme-color" content="#0e071b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Croak Again">
+  <meta property="og:title" content="Dev blog">
+  <meta property="og:description" content="Playable posts about making Croak Again: level design you can try, and how AI tools check the work.">
+  <meta property="og:url" content="https://croakagain.com/blog/">
+  <meta property="og:image" content="https://croakagain.com/blog/img/og-first-trial.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small frog with a sword runs at a mushroom-capped Crawler.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts And Styles, All Served From This Site -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="alternate" type="application/rss+xml" title="Croak Again dev blog" href="/blog/feed.xml">
+</head>
+<body>
+  <!--===================================================================================================
+      #region -Top Bar-
+  =====================================================================================================
+      The frog icon and the links to each page.
+  ===================================================================================================-->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28"><span>Croak Again</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/press/">Press</a>
+        <a href="/#wishlist">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+
+  <main class="page">
+    <!--===================================================================================================
+        #region -Post List-
+    =====================================================================================================
+        The introduction and one card per post. New posts go at the top.
+    ===================================================================================================-->
+      <div class="wrap">
+        <div class="doc">
+          <h1>Dev blog</h1>
+          <p class="lede">How a game about a frog who dies a lot gets made, in posts you can play. Mostly level design, and the tools I use AI to build so I can check my own work.</p>
+        </div>
+        <ul class="posts">
+          <li>
+            <img src="/blog/img/og-first-trial.png" alt="" width="1200" height="630">
+            <div>
+              <p class="meta"><time datetime="2026-12-24">December 24, 2026</time></p>
+              <h2><a href="/blog/meet-the-frog-the-dragon-and-the-developer/">Meet the frog, the dragon and the developer</a></h2>
+              <p>What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/blog/img/og-room-checker.png" alt="" width="1200" height="630">
+            <div>
+              <p class="meta"><time datetime="2026-12-24">December 24, 2026</time></p>
+              <h2><a href="/blog/the-pillar-no-new-player-could-jump/">The pillar no new player could jump</a></h2>
+              <p>How I use AI to check my level design, with a room checker you can run yourself.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    <!--===================================================================================================
+        #endregion
+    ===================================================================================================-->
+  </main>
+
+  <!--===================================================================================================
+      #region -Footer-
+  =====================================================================================================
+      The copyright line and the links to the press kit, privacy policy and email.
+  ===================================================================================================-->
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Major Games. Made by Connor VanDyke.</span>
+      <nav aria-label="Footer">
+        <a href="/press/">Press kit</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:hello@croakagain.com">hello@croakagain.com</a>
+        <a href="https://bsky.app/profile/croakagain.com" rel="me">Bluesky</a>
+        <!-- Social Links: add TikTok and YouTube here as each account goes live. -->
+      </nav>
+    </div>
+  </footer>
+  <!--===================================================================================================
+      #endregion
+  ===================================================================================================-->
+</body>
+</html>

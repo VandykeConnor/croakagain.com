@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Croak Again dev blog</title>
+    <link>https://croakagain.com/blog/</link>
+    <atom:link href="https://croakagain.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Playable posts about making Croak Again: level design, and how AI tools check the work.</description>
+    <language>en</language>
+    <item>
+      <title>Meet the frog, the dragon and the developer</title>
+      <link>https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/</link>
+      <guid>https://croakagain.com/blog/meet-the-frog-the-dragon-and-the-developer/</guid>
+      <pubDate>Thu, 24 Dec 2026 18:00:00 GMT</pubDate>
+      <description>What Croak Again is, who is making it, and what to expect from this blog. With a small Trial to play.</description>
+    </item>
+    <item>
+      <title>The pillar no new player could jump</title>
+      <link>https://croakagain.com/blog/the-pillar-no-new-player-could-jump/</link>
+      <guid>https://croakagain.com/blog/the-pillar-no-new-player-could-jump/</guid>
+      <pubDate>Thu, 24 Dec 2026 17:00:00 GMT</pubDate>
+      <description>How I use AI to check my level design, with a room checker you can run yourself.</description>
+    </item>
+  </channel>
+</rss>
